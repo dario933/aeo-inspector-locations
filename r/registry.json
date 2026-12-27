@@ -1,0 +1,43 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry.json",
+  "name": "aeo-inspector",
+  "homepage": "https://github.com/dario933/aeo-inspector-locations",
+  "items": [
+    {
+      "name": "business-location",
+      "type": "registry:component",
+      "title": "Business location",
+      "description": "Display a US branch name and postal address as readable text and optionally emit matching LocalBusiness JSON-LD.",
+      "files": [
+        {
+          "path": "components/business-location.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "holiday-hours",
+      "type": "registry:component",
+      "title": "Holiday hours",
+      "description": "Show local holiday dates and hours with explicit closures, appointment-only dates and unconfirmed exceptions.",
+      "files": [
+        {
+          "path": "components/holiday-hours.tsx",
+          "type": "registry:component"
+        }
+      ]
+    },
+    {
+      "name": "service-area",
+      "type": "registry:component",
+      "title": "Service area",
+      "description": "List places a service covers, places to confirm first and explicit exclusions without relying on a map.",
+      "files": [
+        {
+          "path": "components/service-area.tsx",
+          "type": "registry:component"
+        }
+      ]
+    }
+  ]
+}

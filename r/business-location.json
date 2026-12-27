@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "business-location",
+  "title": "Business location",
+  "description": "Display a US branch name and postal address as readable text and optionally emit matching LocalBusiness JSON-LD.",
+  "files": [
+    {
+      "path": "components/business-location.tsx",
+      "content": "import * as React from \"react\"\n\nexport interface BusinessLocationProps {\n  name: string\n  address: {\n    street: string\n    city: string\n    state: string\n    zip: string\n  }\n  details?: string\n  structuredData?: boolean\n  children?: React.ReactNode\n}\n\n/** Use only for a real, public storefront. Verify the address before opting in. */\nexport function BusinessLocation({\n  name,\n  address,\n  details,\n  structuredData = false,\n  children,\n}: BusinessLocationProps) {\n  const { street, city, state, zip } = address\n  const complete =\n    [name, street, city].every((value) => value.trim().length > 0) &&\n    /^[A-Z]{2}$/.test(state) &&\n    /^\\d{5}(?:-\\d{4})?$/.test(zip)\n  const location = {\n    \"@context\": \"https://schema.org\",\n    \"@type\": \"LocalBusiness\",\n    name,\n    address: {\n      \"@type\": \"PostalAddress\",\n      streetAddress: street,\n      addressLocality: city,\n      addressRegion: state,\n      postalCode: zip,\n      addressCountry: \"US\",\n    },\n  }\n\n  return (\n    <article className=\"rounded-2xl border border-border bg-card text-card-foreground shadow-sm [overflow-wrap:anywhere]\">\n      <header className=\"flex items-start gap-4 p-5 sm:p-7\">\n        <span className=\"grid size-10 shrink-0 place-items-center rounded-xl bg-primary text-primary-foreground\">\n          <svg aria-hidden=\"true\" width=\"22\" height=\"22\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" strokeWidth=\"1.75\">\n            <path d=\"M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z\" />\n            <circle cx=\"12\" cy=\"10\" r=\"2.5\" />\n          </svg>\n        </span>\n        <div className=\"min-w-0 space-y-2\">\n          <h2 className=\"text-xl font-semibold leading-tight tracking-tight\">{name}</h2>\n          <p className=\"text-sm leading-relaxed\">\n            {street}<br />\n            {city}, {state} {zip}\n          </p>\n          {details && <p className=\"text-sm text-muted-foreground\">{details}</p>}\n        </div>\n      </header>\n      {children && <div className=\"space-y-6 border-t border-border p-5 sm:p-7\">{children}</div>}\n      {structuredData && complete && (\n        <script\n          type=\"application/ld+json\"\n          dangerouslySetInnerHTML={{ __html: JSON.stringify(location).replace(/</g, \"\\\\u003c\") }}\n        />\n      )}\n    </article>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}

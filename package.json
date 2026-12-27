@@ -1,0 +1,26 @@
+{
+  "name": "aeo-inspector-locations",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "build": "shadcn build -o r",
+    "lint": "eslint components examples --max-warnings 0",
+    "test": "tsx --test tests/branch.test.tsx",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^25.0.0",
+    "@types/react": "^19.0.0",
+    "@types/react-dom": "^19.0.0",
+    "@typescript-eslint/parser": "^8.77.0",
+    "eslint": "^10.17.0",
+    "eslint-plugin-react-hooks": "^7.1.1",
+    "react": "^19.0.0",
+    "react-dom": "^19.0.0",
+    "shadcn": "4.24.1",
+    "tsx": "^4.23.16",
+    "typescript": "^6.0.3"
+  }
+}

@@ -1,0 +1,14 @@
+{
+  "$schema": "https://ui.shadcn.com/schema/registry-item.json",
+  "name": "service-area",
+  "title": "Service area",
+  "description": "List places a service covers, places to confirm first and explicit exclusions without relying on a map.",
+  "files": [
+    {
+      "path": "components/service-area.tsx",
+      "content": "import * as React from \"react\"\n\nexport interface ServiceAreaProps {\n  service: string\n  areas: readonly {\n    place: string\n    coverage: \"served\" | \"confirm\" | \"outside\"\n    note?: string\n  }[]\n  fallback?: string\n}\n\nfunction status(coverage: ServiceAreaProps[\"areas\"][number][\"coverage\"]) {\n  if (coverage === \"served\") return \"Served\"\n  if (coverage === \"outside\") return \"Outside area\"\n  return \"Confirm first\"\n}\n\nexport function ServiceArea({ service, areas, fallback }: ServiceAreaProps): React.ReactElement {\n  const places = areas.map(({ place }) => place.trim().replace(/\\s+/g, \" \").toLowerCase())\n  const counts = new Map<string, number>()\n  for (const place of places) counts.set(place, (counts.get(place) ?? 0) + 1)\n  return (\n    <section className=\"space-y-3 [overflow-wrap:anywhere]\">\n      <h3 className=\"font-semibold tracking-tight\">{service} service area</h3>\n      <dl className=\"space-y-2 text-sm\">\n        {areas.map(({ place, coverage, note }, i) => {\n          const key = places[i]\n          const unique = key && counts.get(key) === 1\n          return (\n            <div key={i} className=\"flex flex-wrap items-center justify-between gap-2 rounded-lg bg-muted p-3 text-foreground\">\n              <dt className=\"min-w-0\">\n                <span className=\"block font-medium\">{place.trim() || \"Location unconfirmed\"}</span>\n                {note && <span className=\"block text-sm\">{note}</span>}\n              </dt>\n              <dd className=\"rounded-md border border-border bg-background px-2 py-1 text-xs font-medium\">\n                {unique ? status(coverage) : \"Confirm first\"}\n              </dd>\n            </div>\n          )\n        })}\n      </dl>\n      <p className=\"text-sm text-muted-foreground\">\n        {fallback ?? \"For addresses not listed, confirm coverage before booking.\"}\n      </p>\n    </section>\n  )\n}\n",
+      "type": "registry:component"
+    }
+  ],
+  "type": "registry:component"
+}
